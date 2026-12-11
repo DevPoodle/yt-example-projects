@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bgnoyy5bwu0g6"]
+
+[ext_resource type="Script" uid="uid://6gbaelu8rrik" path="res://players/scenes/render_textures/render_textures.gd" id="1_4ek1g"]
+[ext_resource type="Shader" uid="uid://cfl1gbtvursnr" path="res://players/scenes/render_textures/render_textures.gdshader" id="2_4ek1g"]
+[ext_resource type="Shader" uid="uid://b3y1fp0idl03g" path="res://players/scenes/render_textures/texture_margins.gdshader" id="3_ddv0u"]
+[ext_resource type="PackedScene" uid="uid://cl2vpem2kpd7s" path="res://players/models/player.blend" id="3_kyncj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k80t7"]
+render_priority = 0
+shader = ExtResource("2_4ek1g")
+shader_parameter/render_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ek1g"]
+render_priority = 0
+shader = ExtResource("3_ddv0u")
+shader_parameter/res = 640.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8jd0o"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_2ohb6"]
+sky_material = SubResource("ProceduralSkyMaterial_8jd0o")
+
+[sub_resource type="Environment" id="Environment_oqbcw"]
+background_mode = 1
+sky = SubResource("Sky_2ohb6")
+ambient_light_source = 1
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ddv0u"]
+render_priority = 0
+shader = ExtResource("3_ddv0u")
+shader_parameter/res = 640.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ddv0u"]
+size = Vector2(1.1, 1.1)
+
+[node name="RenderTextures" type="Node2D" unique_id=2033459413]
+script = ExtResource("1_4ek1g")
+player_material = SubResource("ShaderMaterial_k80t7")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1361502535]
+texture_filter = 1
+material = SubResource("ShaderMaterial_4ek1g")
+offset_right = 640.0
+offset_bottom = 640.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Viewport" type="SubViewport" parent="SubViewportContainer" unique_id=2123018248]
+unique_name_in_owner = true
+handle_input_locally = false
+use_hdr_2d = true
+size = Vector2i(640, 640)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/Viewport" unique_id=1326251261]
+environment = SubResource("Environment_oqbcw")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/Viewport" unique_id=1774112442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.5, 1)
+projection = 1
+current = true
+
+[node name="Player" parent="SubViewportContainer/Viewport" unique_id=1493261408 instance=ExtResource("3_kyncj")]
+unique_name_in_owner = true
+
+[node name="Margins" type="MeshInstance3D" parent="SubViewportContainer/Viewport" unique_id=601815976]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.5, 0)
+material_override = SubResource("ShaderMaterial_ddv0u")
+mesh = SubResource("QuadMesh_ddv0u")
+skeleton = NodePath("../../..")

@@ -1,0 +1,344 @@
+[gd_scene format=3 uid="uid://cvarc05yu2rqu"]
+
+[ext_resource type="Script" uid="uid://c73f4lwsc2hrs" path="res://ui/brush_ui/brush_ui.gd" id="1_i77tf"]
+[ext_resource type="PackedScene" uid="uid://dl7trtp67jsi8" path="res://ui/window_frame/window_frame.tscn" id="2_kh7he"]
+[ext_resource type="Texture2D" uid="uid://dgbxmf3x42wcr" path="res://ui/brush_ui/control_hints.png" id="3_4oaqi"]
+[ext_resource type="Script" uid="uid://dyvhvcopuc1vc" path="res://ui/brush_ui/climb_window.gd" id="4_lveka"]
+[ext_resource type="Script" uid="uid://dupc38f2cppsc" path="res://ui/brush_ui/color_picker.gd" id="5_w0ctp"]
+
+[sub_resource type="Gradient" id="Gradient_uf44h"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.105882354, 0.105882354, 0.105882354, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0o0sb"]
+gradient = SubResource("Gradient_uf44h")
+width = 8
+height = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf44h"]
+bg_color = Color(0.654902, 0.6862745, 0.8392157, 1)
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0o0sb"]
+bg_color = Color(0.4392157, 0.48235294, 0.7607843, 1)
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="Theme" id="Theme_uf44h"]
+HSlider/icons/grabber = SubResource("GradientTexture2D_0o0sb")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_0o0sb")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_0o0sb")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_uf44h")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_uf44h")
+HSlider/styles/slider = SubResource("StyleBoxFlat_0o0sb")
+
+[sub_resource type="SystemFont" id="SystemFont_0o0sb"]
+font_names = PackedStringArray("QuinqueFive")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_uf44h"]
+font = SubResource("SystemFont_0o0sb")
+font_size = 20
+font_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cbbd"]
+atlas = ExtResource("3_4oaqi")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o0sb"]
+atlas = ExtResource("3_4oaqi")
+region = Rect2(0, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2weq"]
+atlas = ExtResource("3_4oaqi")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmgq7"]
+atlas = ExtResource("3_4oaqi")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vqen"]
+atlas = ExtResource("3_4oaqi")
+region = Rect2(64, 192, 64, 64)
+
+[node name="BrushUI" type="Node2D" unique_id=822755890]
+texture_filter = 1
+script = ExtResource("1_i77tf")
+
+[node name="ColorWindow" type="Node2D" parent="." unique_id=1481664484]
+position = Vector2(310, 188)
+
+[node name="WindowFrame" parent="ColorWindow" unique_id=1992068266 instance=ExtResource("2_kh7he")]
+scale = Vector2(4, 4)
+size = Vector2i(145, 82)
+title = "brush color"
+
+[node name="Color" type="ColorPicker" parent="ColorWindow" unique_id=212806738]
+unique_name_in_owner = true
+offset_left = -273.0
+offset_top = -115.0
+offset_right = 25.0
+offset_bottom = 149.0
+edit_alpha = false
+edit_intensity = false
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorWindow" unique_id=451343446]
+offset_left = 30.0
+offset_top = -109.0
+offset_right = 270.0
+offset_bottom = 145.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = SubResource("Theme_uf44h")
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorWindow/VBoxContainer" unique_id=954682194]
+visible = false
+layout_mode = 2
+text = "brush size"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Size" type="HSlider" parent="ColorWindow/VBoxContainer" unique_id=1566197643]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="Label2" type="Label" parent="ColorWindow/VBoxContainer" unique_id=1994670013]
+layout_mode = 2
+text = "roughness"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Roughness" type="HSlider" parent="ColorWindow/VBoxContainer" unique_id=978822014]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label3" type="Label" parent="ColorWindow/VBoxContainer" unique_id=1061411117]
+layout_mode = 2
+text = "metallic"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Metallic" type="HSlider" parent="ColorWindow/VBoxContainer" unique_id=1288555270]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Label4" type="Label" parent="ColorWindow/VBoxContainer" unique_id=376380936]
+layout_mode = 2
+text = "emission"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Emission" type="HSlider" parent="ColorWindow/VBoxContainer" unique_id=1760840817]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="PaintControlsWindow" type="Node2D" parent="." unique_id=1634104235]
+position = Vector2(218, 553)
+
+[node name="WindowFrame" parent="PaintControlsWindow" unique_id=1391785932 instance=ExtResource("2_kh7he")]
+position = Vector2(-2, -2)
+scale = Vector2(4, 4)
+size = Vector2i(99, 63)
+title = "paint controls"
+reduced_icons = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PaintControlsWindow" unique_id=484772298]
+offset_left = -186.0
+offset_top = -86.0
+offset_right = 186.0
+offset_bottom = 114.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PaintControlsWindow/VBoxContainer" unique_id=593894049]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PaintControlsWindow/VBoxContainer/HBoxContainer" unique_id=1166118683]
+layout_mode = 2
+texture = SubResource("AtlasTexture_1cbbd")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="PaintControlsWindow/VBoxContainer/HBoxContainer" unique_id=1210804645]
+layout_mode = 2
+text = "pan camera"
+label_settings = SubResource("LabelSettings_uf44h")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PaintControlsWindow/VBoxContainer" unique_id=920667282]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PaintControlsWindow/VBoxContainer/HBoxContainer2" unique_id=1446064354]
+layout_mode = 2
+texture = SubResource("AtlasTexture_0o0sb")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="PaintControlsWindow/VBoxContainer/HBoxContainer2" unique_id=23214113]
+layout_mode = 2
+text = "change
+brush size"
+label_settings = SubResource("LabelSettings_uf44h")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PaintControlsWindow/VBoxContainer" unique_id=1688213870]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PaintControlsWindow/VBoxContainer/HBoxContainer3" unique_id=640342717]
+layout_mode = 2
+texture = SubResource("AtlasTexture_e2weq")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="PaintControlsWindow/VBoxContainer/HBoxContainer3" unique_id=1535361316]
+layout_mode = 2
+text = "Pick color"
+label_settings = SubResource("LabelSettings_uf44h")
+
+[node name="ControlsWindow" type="Node2D" parent="." unique_id=1668638601]
+
+[node name="WindowFrame" parent="ControlsWindow" unique_id=1094320854 instance=ExtResource("2_kh7he")]
+position = Vector2(1788, 531)
+scale = Vector2(4, 4)
+size = Vector2i(61, 47)
+title = "controls"
+reduced_icons = true
+
+[node name="Controls" type="VBoxContainer" parent="ControlsWindow" unique_id=259113234]
+offset_left = 1680.0
+offset_top = 483.0
+offset_right = 1900.0
+offset_bottom = 615.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ControlsWindow/Controls" unique_id=1378778512]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ControlsWindow/Controls/HBoxContainer" unique_id=1848197223]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qmgq7")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="ControlsWindow/Controls/HBoxContainer" unique_id=2064622152]
+layout_mode = 2
+text = "paint"
+label_settings = SubResource("LabelSettings_uf44h")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ControlsWindow/Controls" unique_id=2089462263]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ControlsWindow/Controls/HBoxContainer2" unique_id=586840613]
+layout_mode = 2
+texture = SubResource("AtlasTexture_4vqen")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="ControlsWindow/Controls/HBoxContainer2" unique_id=1257778433]
+layout_mode = 2
+text = "pose"
+label_settings = SubResource("LabelSettings_uf44h")
+
+[node name="ClimbWindow" parent="." unique_id=184305950 instance=ExtResource("2_kh7he")]
+position = Vector2(960, 1008)
+scale = Vector2(4, 4)
+script = ExtResource("4_lveka")
+size = Vector2i(61, 32)
+title = "climbing"
+reduced_icons = true
+
+[node name="Clip" type="ColorRect" parent="ClimbWindow" unique_id=2048731175]
+clip_children = 1
+offset_left = -27.0
+offset_top = -5.0
+offset_right = 28.0
+offset_bottom = 13.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ClimbControls" type="HBoxContainer" parent="ClimbWindow/Clip" unique_id=1933999366]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 584.0
+offset_bottom = 55.0
+scale = Vector2(0.25, 0.25)
+alignment = 1
+
+[node name="LeftAction" type="VBoxContainer" parent="ClimbWindow/Clip/ClimbControls" unique_id=1668845532]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Action" type="Label" parent="ClimbWindow/Clip/ClimbControls/LeftAction" unique_id=1489764579]
+layout_mode = 2
+size_flags_vertical = 6
+text = "down"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Input" type="Label" parent="ClimbWindow/Clip/ClimbControls/LeftAction" unique_id=847449925]
+layout_mode = 2
+size_flags_vertical = 6
+text = "- ctrl -"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="CenterAction" type="VBoxContainer" parent="ClimbWindow/Clip/ClimbControls" unique_id=1860087099]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Action" type="Label" parent="ClimbWindow/Clip/ClimbControls/CenterAction" unique_id=706284939]
+layout_mode = 2
+size_flags_vertical = 6
+text = "climb"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Input" type="Label" parent="ClimbWindow/Clip/ClimbControls/CenterAction" unique_id=528514639]
+layout_mode = 2
+size_flags_vertical = 6
+text = "- space -"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="RightAction" type="VBoxContainer" parent="ClimbWindow/Clip/ClimbControls" unique_id=686932428]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Action" type="Label" parent="ClimbWindow/Clip/ClimbControls/RightAction" unique_id=961461459]
+layout_mode = 2
+size_flags_vertical = 6
+text = "up"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="Input" type="Label" parent="ClimbWindow/Clip/ClimbControls/RightAction" unique_id=1574250503]
+layout_mode = 2
+size_flags_vertical = 6
+text = "- space -"
+label_settings = SubResource("LabelSettings_uf44h")
+horizontal_alignment = 1
+
+[node name="ColorPicker" type="Node3D" parent="." unique_id=409425786]
+script = ExtResource("5_w0ctp")
+
+[connection signal="color_changed" from="ColorWindow/Color" to="." method="_on_color_color_changed"]
+[connection signal="value_changed" from="ColorWindow/VBoxContainer/Size" to="." method="_on_size_value_changed"]
+[connection signal="value_changed" from="ColorWindow/VBoxContainer/Roughness" to="." method="_on_roughness_value_changed"]
+[connection signal="value_changed" from="ColorWindow/VBoxContainer/Metallic" to="." method="_on_metallic_value_changed"]
+[connection signal="value_changed" from="ColorWindow/VBoxContainer/Emission" to="." method="_on_emission_value_changed"]

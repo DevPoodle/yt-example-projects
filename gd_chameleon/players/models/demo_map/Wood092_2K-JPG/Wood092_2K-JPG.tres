@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="./Wood092_2K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="./Wood092_2K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" path="./Wood092_2K-JPG_Roughness.jpg" id="Roughness"]
+[ext_resource type="Texture2D" path="./Wood092_2K-JPG_NormalGL.jpg" id="NormalGL"]
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dl7trtp67jsi8"]
+
+[ext_resource type="Script" uid="uid://kl2ycrxglqi8" path="res://ui/window_frame/window_frame.gd" id="1_8miov"]
+[ext_resource type="Texture2D" uid="uid://djytgsrmt0o2e" path="res://ui/window_frame/window_nine_patch.png" id="1_vv36b"]
+
+[sub_resource type="SystemFont" id="SystemFont_jebun"]
+font_names = PackedStringArray("QuinqueFive")
+hinting = 0
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_8miov"]
+font = SubResource("SystemFont_jebun")
+font_size = 5
+font_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+
+[node name="WindowFrame" type="Node2D" unique_id=1992068266]
+script = ExtResource("1_8miov")
+
+[node name="Window" type="NinePatchRect" parent="." unique_id=376018344]
+texture_filter = 1
+offset_left = -80.0
+offset_top = -45.0
+offset_right = 80.0
+offset_bottom = 45.0
+texture = ExtResource("1_vv36b")
+draw_center = false
+patch_margin_left = 3
+patch_margin_top = 11
+patch_margin_right = 25
+patch_margin_bottom = 3
+
+[node name="Title" type="Label" parent="." unique_id=1382399729]
+texture_filter = 1
+offset_left = -77.0
+offset_top = -42.0
+offset_right = -29.0
+offset_bottom = -35.0
+text = "window"
+label_settings = SubResource("LabelSettings_8miov")
+
+[node name="BG" type="ColorRect" parent="." unique_id=551114580]
+offset_left = -77.0
+offset_top = -34.0
+offset_right = 77.0
+offset_bottom = 42.0
+pivot_offset_ratio = Vector2(0.5, 0.5)

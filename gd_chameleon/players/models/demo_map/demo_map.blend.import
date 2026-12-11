@@ -1,0 +1,91 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bche5skpb5yp4"
+path="res://.godot/imported/demo_map.blend-d9be54f615ae94d967af9196f44cf04b.scn"
+
+[deps]
+
+source_file="res://players/models/demo_map/demo_map.blend"
+dest_files=["res://.godot/imported/demo_map.blend-d9be54f615ae94d967af9196f44cf04b.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Brick": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://players/models/demo_map/Bricks071_2K-JPG/Bricks071_2K-JPG.tres",
+"use_external/path": "uid://dhnjtn6f8u5t8"
+},
+"Concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://3_assets/5_models/demo_map/Concrete017_2K-JPG/Concrete017_2K-JPG.tres",
+"use_external/path": "res://3_assets/5_models/demo_map/Concrete017_2K-JPG/Concrete017_2K-JPG.tres"
+},
+"Metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://3_assets/5_models/demo_map/Metal061B_2K-JPG/Metal061B_2K-JPG.tres",
+"use_external/path": "res://3_assets/5_models/demo_map/Metal061B_2K-JPG/Metal061B_2K-JPG.tres"
+},
+"Window": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://players/models/demo_map/window.tres",
+"use_external/path": "uid://iwbveimvtfo4"
+},
+"Wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://3_assets/5_models/demo_map/Wood092_2K-JPG/Wood092_2K-JPG.tres",
+"use_external/path": "res://3_assets/5_models/demo_map/Wood092_2K-JPG/Wood092_2K-JPG.tres"
+}
+}
+}
+blender/nodes/visible=0
+blender/nodes/active_collection_only=false
+blender/nodes/punctual_lights=true
+blender/nodes/cameras=true
+blender/nodes/custom_properties=true
+blender/nodes/modifiers=1
+blender/meshes/vertex_colors=1
+blender/meshes/uvs=true
+blender/meshes/normals=true
+blender/meshes/export_geometry_nodes_instances=false
+blender/meshes/gpu_instances=false
+blender/meshes/tangents=true
+blender/meshes/skins=2
+blender/meshes/export_bones_deforming_mesh_only=false
+blender/materials/unpack_enabled=true
+blender/materials/export_materials=1
+blender/animation/limit_playback=true
+blender/animation/always_sample=true
+blender/animation/group_tracks=true
+gltf/naming_version=2
+gltf/texture_map_mode=1

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cwj3odwq4nox7"]
+
+[ext_resource type="Script" uid="uid://jlranbwg2xja" path="res://players/scenes/player/player.gd" id="1_gqi1t"]
+[ext_resource type="Script" uid="uid://devm6416g8peu" path="res://players/scenes/player/cam.gd" id="2_gqi1t"]
+[ext_resource type="Shader" uid="uid://btph7x7tcs6dy" path="res://players/scenes/player/spatial_blit.gdshader" id="2_sjfdm"]
+[ext_resource type="Shader" uid="uid://nofvvjnyuo88" path="res://players/scenes/player_uv/player_uv.gdshader" id="3_v7jd0"]
+[ext_resource type="PackedScene" uid="uid://cl2vpem2kpd7s" path="res://players/models/player.blend" id="5_d2oyu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v7jd0"]
+shader = ExtResource("2_sjfdm")
+shader_parameter/brush_center = Vector3(0, 0, 0)
+shader_parameter/brush_radius = 0.0
+shader_parameter/camera_normal = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2oyu"]
+render_priority = 0
+shader = ExtResource("3_v7jd0")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sjfdm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddj0p"]
+size = Vector3(4, 7, 2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1cbbd"]
+height = 6.0
+
+[sub_resource type="Gradient" id="Gradient_v7jd0"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5953307, 0.73540854)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ddj0p"]
+gradient = SubResource("Gradient_v7jd0")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v7jd0"]
+radius = 2.3
+height = 5.0
+
+[node name="Player" type="CharacterBody3D" unique_id=12002808]
+collision_layer = 0
+script = ExtResource("1_gqi1t")
+brush_material = SubResource("ShaderMaterial_v7jd0")
+player_material = SubResource("ShaderMaterial_d2oyu")
+
+[node name="Mesh" parent="." unique_id=1493261408 instance=ExtResource("5_d2oyu")]
+
+[node name="PaintCollision" type="StaticBody3D" parent="." unique_id=1938239624]
+collision_layer = 2147483648
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PaintCollision" unique_id=2145462301]
+shape = SubResource("SphereShape3D_sjfdm")
+
+[node name="Cam" type="SpringArm3D" parent="." unique_id=542437449]
+script = ExtResource("2_gqi1t")
+
+[node name="Camera3D" type="Camera3D" parent="Cam" unique_id=445529275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+current = true
+fov = 60.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=646104762]
+visible = false
+mesh = SubResource("BoxMesh_ddj0p")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=1153557421]
+shape = SubResource("CapsuleShape3D_1cbbd")
+
+[node name="Cursor" type="Sprite3D" parent="." unique_id=1390251644]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+visible = false
+pixel_size = 0.0625
+texture_filter = 0
+texture = SubResource("GradientTexture2D_ddj0p")
+
+[node name="WallArea" type="Area3D" parent="." unique_id=1100481985]
+collision_layer = 0
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallArea" unique_id=2094081026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("CapsuleShape3D_v7jd0")

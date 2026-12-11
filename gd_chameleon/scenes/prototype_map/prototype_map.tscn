@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://5wu3ipkdfsri"]
+
+[ext_resource type="PackedScene" uid="uid://cvarc05yu2rqu" path="res://ui/brush_ui/brush_ui.tscn" id="1_4p111"]
+[ext_resource type="PackedScene" uid="uid://cwj3odwq4nox7" path="res://players/scenes/player/player.tscn" id="2_dwx58"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rq3ml"]
+
+[sub_resource type="Sky" id="Sky_bl4es"]
+sky_material = SubResource("ProceduralSkyMaterial_rq3ml")
+
+[sub_resource type="Environment" id="Environment_m1b2x"]
+background_mode = 2
+sky = SubResource("Sky_bl4es")
+ambient_light_source = 2
+ambient_light_color = Color(0.81710815, 0.81952214, 0.87890625, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1b2x"]
+albedo_color = Color(0.37714723, 0.5799696, 0.9535267, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1cbbd"]
+material = SubResource("StandardMaterial3D_m1b2x")
+size = Vector3(64, 1, 64)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_m1b2x"]
+data = PackedVector3Array(-32, 0.5, 32, 32, 0.5, 32, -32, -0.5, 32, 32, 0.5, 32, 32, -0.5, 32, -32, -0.5, 32, 32, 0.5, -32, -32, 0.5, -32, 32, -0.5, -32, -32, 0.5, -32, -32, -0.5, -32, 32, -0.5, -32, 32, 0.5, 32, 32, 0.5, -32, 32, -0.5, 32, 32, 0.5, -32, 32, -0.5, -32, 32, -0.5, 32, -32, 0.5, -32, -32, 0.5, 32, -32, -0.5, -32, -32, 0.5, 32, -32, -0.5, 32, -32, -0.5, -32, 32, 0.5, 32, -32, 0.5, 32, 32, 0.5, -32, -32, 0.5, 32, -32, 0.5, -32, 32, 0.5, -32, -32, -0.5, 32, 32, -0.5, 32, -32, -0.5, -32, 32, -0.5, 32, 32, -0.5, -32, -32, -0.5, -32)
+
+[node name="PrototypeMap" type="Node3D" unique_id=18009395]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=101382893]
+environment = SubResource("Environment_m1b2x")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=348664758]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = true
+shadow_opacity = 0.5
+
+[node name="BrushUI" parent="." unique_id=1937248865 instance=ExtResource("1_4p111")]
+
+[node name="Player" parent="." unique_id=12002808 instance=ExtResource("2_dwx58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99671173, 0.6285131, 0.04815197)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1291784367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3714874, 0)
+mesh = SubResource("BoxMesh_1cbbd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=2039419236]
+collision_layer = 1073741825
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1978918472]
+shape = SubResource("ConcavePolygonShape3D_m1b2x")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=156858001]
+transform = Transform3D(1, 0, 0, 0, 0.010203618, -0.99994797, 0, 0.99994797, 0.010203618, 0, -11.487189, 8.440828)
+mesh = SubResource("BoxMesh_1cbbd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=1941943051]
+collision_layer = 1073741825
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=811384363]
+shape = SubResource("ConcavePolygonShape3D_m1b2x")

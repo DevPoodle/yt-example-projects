@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b28lbiujv8pk3"]
+
+[ext_resource type="PackedScene" uid="uid://cvarc05yu2rqu" path="res://ui/brush_ui/brush_ui.tscn" id="1_4soac"]
+[ext_resource type="PackedScene" uid="uid://cwj3odwq4nox7" path="res://players/scenes/player/player.tscn" id="2_s8aek"]
+[ext_resource type="PackedScene" uid="uid://bche5skpb5yp4" path="res://players/models/demo_map/demo_map.blend" id="3_it40l"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ojwo5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_agxuu"]
+sky_material = SubResource("ProceduralSkyMaterial_ojwo5")
+
+[sub_resource type="Environment" id="Environment_ibs6b"]
+background_mode = 2
+sky = SubResource("Sky_agxuu")
+ssao_enabled = true
+sdfgi_enabled = true
+sdfgi_min_cell_size = 0.09765625
+sdfgi_y_scale = 0
+glow_enabled = true
+glow_strength = 0.5
+
+[node name="DemoMap" type="Node3D" unique_id=1108624775]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1165412779]
+environment = SubResource("Environment_ibs6b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=507685923]
+transform = Transform3D(0.74823076, 0.39044946, 0.5363768, -0.6633594, 0.45278794, 0.59576625, -0.010248269, -0.8015812, 0.59779817, 0, 0, 0)
+shadow_enabled = true
+shadow_opacity = 0.5
+
+[node name="BrushUI" parent="." unique_id=822755890 instance=ExtResource("1_4soac")]
+
+[node name="Player" parent="." unique_id=12002808 instance=ExtResource("2_s8aek")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="DemoMap" parent="." unique_id=2038467839 instance=ExtResource("3_it40l")]
